@@ -1,8 +1,33 @@
 package com.dollop.security;
 
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.dollop.entity.User;
+import com.dollop.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
 @Service
-public class CustomUserDetailsService {
-    // Will implement UserDetailsService when Spring Security dependency is added
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements  UserDetailsService  {
+	 private final UserRepository userRepository;
+
+	    @Override
+	    
+	    public UserDetails loadUserByUsername(String email)
+	            throws UsernameNotFoundException {
+
+	        User user = userRepository
+	                .findByEmail(email)
+	                .orElseThrow(() ->
+	                    new UsernameNotFoundException(
+	                        "User not found"
+	                    )
+	                );
+
+	        return new CustomUserPrincipal(user);
+	    } 
 }

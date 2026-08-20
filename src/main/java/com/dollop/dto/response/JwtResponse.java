@@ -8,7 +8,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class JwtResponse {
-    private String token;
-    private String type = "Bearer";
-    private String username;
+	 private String accessToken;
+
+	    private String refreshToken;
+
+	    private String tokenType;
+
+	    private Long expiresIn;
+
+	    private UserResponse user;
 }
